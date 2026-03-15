@@ -36,7 +36,7 @@
   // 封面
   align(center)[
     #v(-2em)
-    #image("./img/ZJU-name.png", width: 60%)
+    #image("./img/NKU-name.png", width: 60%)
     #set text(
       size: 26pt,
       font: Songti,
@@ -53,7 +53,7 @@
     #text(size: 22pt, font: Songti)[
       _#lab_name _
     ]
-    #image("./img/ZJU-logo.png", width: 40%)
+    #image("./img/NKU-logo.png", width: 40%)
     #v(0.5em)
 
     // 个人信息

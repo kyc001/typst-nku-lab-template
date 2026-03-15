@@ -10,7 +10,7 @@
   department: "火星土木学院",
   date: (2077, 1, 1),
   show_content_figure: true,
-  watermark: "ZJU",
+  watermark: "NKU",
 )
 
 #let mytest = [通过这次实验，我深刻体会到了同态加密技术的强大和实用性，特别是在保护数据隐私的同时执行复杂计算的能力。使用Microsoft SEAL库进行加密计算不仅加深了我对同态加密原理的理解，也提升了我的编程技能和解决实际问题的能力。]
@@ -79,7 +79,7 @@ _这是一个被强调的内容_ \
 == 二级标题
 
 #lorem(20)
-#figure(image("./img/ZJU-logo.png", width: 10%), caption: "浙江大学校徽")
+#figure(image("./img/NKU-logo.png", width: 10%), caption: "南开大学校徽")
 
 == 测试treet
 

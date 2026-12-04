@@ -1,4 +1,4 @@
-# typst-zju-lab-template
+# typst-nku-lab-template
 Typst 是可用于出版的可编程标记语言，拥有变量、函数与包管理等现代编程语言的特性，注重于科学写作 (science writing)，定位与 LaTeX 相似。
 
 - **语法简洁**：上手难度跟 Markdown 相当，文本源码阅读性高，不会像 LaTeX 一样充斥着反斜杠与花括号。
@@ -14,23 +14,23 @@ Typst WebApp：https://typst.app/
 
 ------
 
-_这是一份用于ZJU实验报告的typst模板，涵盖封面，目录，标题，代码块，公式等内容。_
-如果其他学校的同学想要使用这个模板，很简单，只需要把img目录下的两张图片换成自己学校的即可。
+_这是一份基于 [typst-zju-lab-template](https://github.com/Starlight0798/typst-zju-lab-template) 适配的南开大学（NKU）实验报告 Typst 模板，涵盖封面、目录、页眉页脚、标题、图表编号、代码块、公式与常见组件等内容。_
+如果其他学校的同学想要使用这个模板，只需要把 `img` 目录下的两张图片换成自己学校的即可。
 
 ### 使用方法
 
 使用模板方法如下：
 
-1. 创建你的typst文件，比如main.typ
+1. 创建你的 typst 文件，比如 `main.typ`
 
-2. 将仓库的img文件夹，template.typ, template.typ放入main.typ同目录下
+2. 将仓库的 `img` 文件夹、`template.typ`、`imports.typ` 放入 `main.typ` 同目录下
 
-3.  在main.typ插入如下代码：
+3. 在 `main.typ` 插入如下代码：
 
-	```javascript
-	#import "imports.typ": *  //引入你需要使用的其他包(若干)在template中
-	#import "template.typ": project, indent  
-	
+	```typst
+	#import "imports.typ": *  // 按需引入其他扩展包
+	#import "template.typ": project, indent
+
 	#show: project.with(
 	  course: "计算机网络",
 	  lab_name: "TCP/IP实验",
@@ -40,9 +40,16 @@ _这是一份用于ZJU实验报告的typst模板，涵盖封面，目录，标�
 	  department: "火星土木学院",
 	  date: (2077, 1, 1),
 	  show_content_figure: true, // 是否在目录页加上图表的索引
-	  watermark: "ZJU",          // 水印，不写或写空字符串则无水印
+	  watermark: "NKU",          // 水印，不写或写空字符串则无水印
 	)
 	```
+
+### 更新记录
+
+- **2026-12-04 排版与跨平台优化**：
+  - **跨平台中文字体回退**：宋体/黑体/等宽字体栈同时兼容 Windows（`SimSun` / `SimHei` / `Consolas`）与 macOS（`Songti SC` / `Heiti SC` / `SF Mono`）。
+  - **中英/公式混排行距与段距修复**：显式设置 `text(top-edge: "ascender", bottom-edge: "descender", lang: "zh")` 缓解中英文及行内公式混排时的行高抖动；调整 `par(leading: 0.56em, spacing: 0.96em, justify: true, first-line-indent: (amount: 2em, all: true))` 并设置列表间距 `0.72em`，保证“行距 < 列表项距 < 段距”的阅读层次。
+  - **标题、页眉与代码块样式优化**：一级标题改为低饱和灰蓝左边框块并启用 `sticky: true` 防孤立标题；页眉右侧改为 `context` 动态读取当前章标题；优化 `codly` 代码块边框与斑马纹；仅在 `watermark != ""` 时绘制背景水印。
 
 4. 编写你自己的代码
 
